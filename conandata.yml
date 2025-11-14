@@ -1,0 +1,6 @@
+# This file is managed by Conan, contents will be overwritten.
+# To keep your changes, remove these comment lines, but the plugin won't be able to modify your requirements
+
+requirements:
+  - "cpp-httplib/0.20.1"
+  - "thrift/0.20.0"

@@ -1,0 +1,170 @@
+[
+  {
+    "name": "01_Basic_Create_Use_Table",
+    "commands": [
+      "create_db testDB",
+      "use_db testDB",
+      "create_table {\"name\":\"users\", \"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"name\"},{\"name\":\"age\"}]}",
+      "put {\"id\":1,\"name\":\"Alice\",\"age\":30}",
+      "put {\"id\":2,\"name\":\"Bob\",\"age\":25}",
+      "get {\"id\":1}",
+      "get {\"id\":2}",
+      "range {\"id\":1} {\"id\":3}"
+    ]
+  },
+  {
+    "name": "02_Update_Existing_Key",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"users\", \"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"name\"},{\"name\":\"age\"}]}",
+      "put {\"id\":2,\"name\":\"Bob\",\"age\":26}",
+      "get {\"id\":2}"
+    ]
+  },
+  {
+    "name": "03_Delete_And_Verify_Tombstone",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"users\", \"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"name\"},{\"name\":\"age\"}]}",
+      "del {\"id\":1}",
+      "get {\"id\":1}"
+    ]
+  },
+  {
+    "name": "04_Range_Scan_After_Deletions",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"users\", \"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"name\"},{\"name\":\"age\"}]}",
+      "put {\"id\":3,\"name\":\"Carol\",\"age\":40}",
+      "put {\"id\":4,\"name\":\"Dan\",\"age\":22}",
+      "range {\"id\":2} {\"id\":5}"
+    ]
+  },
+  {
+    "name": "05_Compaction_Basic_Check",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"orders\", \"columns\":[{\"name\":\"order_id\",\"primaryKey\":true},{\"name\":\"amount\"}]}",
+      "put {\"order_id\":1,\"amount\":100}",
+      "put {\"order_id\":2,\"amount\":200}",
+      "put {\"order_id\":3,\"amount\":300}",
+      "put {\"order_id\":4,\"amount\":400}",
+      "range {\"order_id\":1} {\"order_id\":4}"
+    ]
+  },
+  {
+    "name": "06_Crash_Recovery_Simulation",
+    "commands": [
+      "create_db crashDB",
+      "use_db crashDB",
+      "create_table {\"name\":\"txn\",\"columns\":[{\"name\":\"tid\",\"primaryKey\":true},{\"name\":\"status\"}]}",
+      "put {\"tid\":101,\"status\":\"pending\"}",
+      "put {\"tid\":102,\"status\":\"pending\"}",
+      "# Simulate crash: restart engine",
+      "use_db crashDB",
+      "get {\"tid\":101}",
+      "get {\"tid\":102}"
+    ]
+  },
+  {
+    "name": "07_Large_Data_Inserts",
+    "commands": [
+      "create_db largeDB",
+      "use_db largeDB",
+      "create_table {\"name\":\"bigtable\",\"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"payload\"}]}",
+      "put {\"id\":1,\"payload\":\"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"}",
+      "put {\"id\":2,\"payload\":\"YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY\"}",
+      "get {\"id\":2}"
+    ]
+  },
+  {
+    "name": "08_Randomized_Insert_Delete_Pattern",
+    "commands": [
+      "create_db rndDB",
+      "use_db rndDB",
+      "create_table {\"name\":\"kv\",\"columns\":[{\"name\":\"k\",\"primaryKey\":true},{\"name\":\"v\"}]}",
+      "put {\"k\":1,\"v\":\"A\"}",
+      "put {\"k\":2,\"v\":\"B\"}",
+      "put {\"k\":3,\"v\":\"C\"}",
+      "del {\"k\":2}",
+      "get {\"k\":1}",
+      "get {\"k\":2}",
+      "range {\"k\":1} {\"k\":4}"
+    ]
+  },
+  {
+    "name": "09_Sequential_Write_Heavy",
+    "commands": [
+      "create_db seqDB",
+      "use_db seqDB",
+      "create_table {\"name\":\"seq\",\"columns\":[{\"name\":\"key\",\"primaryKey\":true},{\"name\":\"value\"}]}",
+      "put {\"key\":1,\"value\":\"v1\"}",
+      "put {\"key\":2,\"value\":\"v2\"}",
+      "put {\"key\":3,\"value\":\"v3\"}",
+      "put {\"key\":4,\"value\":\"v4\"}",
+      "put {\"key\":5,\"value\":\"v5\"}",
+      "range {\"key\":1} {\"key\":5}"
+    ]
+  },
+  {
+    "name": "10_Read_Only_Queries",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"users\", \"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"name\"},{\"name\":\"age\"}]}",
+      "get {\"id\":3}",
+      "range {\"id\":1} {\"id\":10}"
+    ]
+  },
+  {
+    "name": "11_Multiple_Tables_Same_DB",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"logs\",\"columns\":[{\"name\":\"log_id\",\"primaryKey\":true},{\"name\":\"text\"}]}",
+      "put {\"log_id\":1,\"text\":\"Started\"}",
+      "put {\"log_id\":2,\"text\":\"Stopped\"}",
+      "get {\"log_id\":1}",
+      "range {\"log_id\":1} {\"log_id\":3}"
+    ]
+  },
+  {
+    "name": "12_NonExistent_Get_Delete",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"errors\",\"columns\":[{\"name\":\"eid\",\"primaryKey\":true},{\"name\":\"msg\"}]}",
+      "get {\"eid\":999}",
+      "del {\"eid\":999}"
+    ]
+  },
+  {
+    "name": "13_Massive_Range_Scan",
+    "commands": [
+      "create_db bigScanDB",
+      "use_db bigScanDB",
+      "create_table {\"name\":\"items\",\"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"value\"}]}",
+      "put {\"id\":1,\"value\":\"v1\"}",
+      "put {\"id\":50,\"value\":\"v50\"}",
+      "put {\"id\":100,\"value\":\"v100\"}",
+      "range {\"id\":1} {\"id\":200}"
+    ]
+  },
+  {
+    "name": "14_Compaction_Post_Delete_And_Update",
+    "commands": [
+      "use_db testDB",
+      "create_table {\"name\":\"users\",\"columns\":[{\"name\":\"id\",\"primaryKey\":true},{\"name\":\"name\"},{\"name\":\"age\"}]}",
+      "del {\"id\":4}",
+      "put {\"id\":3,\"name\":\"Carol Updated\",\"age\":41}",
+      "range {\"id\":1} {\"id\":5}"
+    ]
+  },
+  {
+    "name": "15_Restart_And_Verify_Persistence",
+    "commands": [
+      "# simulate restart",
+      "use_db testDB",
+      "get {\"id\":2}",
+      "get {\"id\":3}",
+      "range {\"id\":1} {\"id\":5}"
+    ]
+  }
+]

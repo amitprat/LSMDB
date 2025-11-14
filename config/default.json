@@ -1,0 +1,95 @@
+{
+  "_comment": {
+    "dataDir": "Root data directory for all DB files",
+    "memTableSizeLimit": "Max memtable size in bytes (~1 MiB) before flush to SSTable",
+    "maxLevels": "Number of LSM tree levels",
+    "maxRunsPerLevel": "Max SSTables per level before triggering compaction",
+    "wal.fileBufferSizeBytes": "WAL I/O buffer size in bytes (64 KiB)",
+    "wal.segmentSizeBytes": "WAL segment size in bytes (64 MiB)",
+    "wal.shardCount": "WAL shards count (4)",
+    "wal.maxSegmentsPerShard": "Max number of segments per WAL shard before recycling",
+    "wal.compression.enabled": "Enable Zstd compression for WAL segments",
+    "wal.compression.dict": "Optional Zstd dictionary path or blob",
+    "features.enableBinarySSTableFormat": "Use optimized binary/block-based SSTable format",
+    "features.enableWriteSharding": "Use writing to sstable async",
+    "features.enableWalSharding": "Use sharded WAL instead of single log file",
+    "features.enableWalAsync": "Prefer async WAL appends by default",
+    "features.enableSharedBlockCache": "Share block cache across tables/DBs",
+    "blockCache.capacityBytes": "Block cache capacity in bytes (256 MiB)",
+    "bloom.itemCount": "Expected number of keys per Bloom filter",
+    "bloom.falsePositiveRate": "Target Bloom false positive rate (1%)",
+    "bloom.maxMemoryBytes": "Upper bound on Bloom filter memory (64 MiB)",
+    "compaction.level0FileNumCompactionTrigger": "L0 SSTable count that triggers compaction",
+    "compaction.maxBytesForLevelBase": "Base size in bytes for level 1 (64 MiB)",
+    "compaction.maxBytesForLevelMultiplier": "Size multiplier between successive levels",
+    "metrics.enabled": "Enable or disable global metrics collection and counters.log output",
+    "metrics.flushIntervalMs": "Flush interval for counters.log in milliseconds",
+    "metrics.rotation.maxBytes": "Maximum size of counters.log before rotation (bytes)",
+    "metrics.sampling.read.get": "Sample 1/N get operations for detailed timers",
+    "metrics.sampling.read.rangeScan": "Sample 1/N range scans for detailed timers",
+    "metrics.sampling.read.scan": "Sample 1/N full scans for detailed timers",
+    "metrics.sampling.write": "Sample 1/N writes for detailed timers",
+    "metrics.components.cache": "Enable cache (block/hot key) metrics",
+    "metrics.components.bloom": "Enable Bloom filter metrics",
+    "metrics.components.compaction": "Enable compaction metrics",
+    "metrics.components.wal": "Enable WAL metrics",
+    "metrics.components.fs": "Enable filesystem IO metrics"
+  },
+  "dataDir": "./data",
+  "memTableSizeLimit": 1048576,
+  "maxLevels": 4,
+  "maxRunsPerLevel": 3,
+  "wal": {
+    "fileBufferSizeBytes": 1048576,
+    "segmentSizeBytes": 1048576,
+    "shardCount": 4,
+    "maxSegmentsPerShard": 128,
+    "async": true,
+    "compression": {
+      "enabled": true,
+      "dict": ""
+    }
+  },
+  "features": {
+    "enableBinarySSTableFormat": true,
+    "enableWalSharding": true,
+    "enableWriteAsync": true,
+    "enableWalAsync": true,
+    "enableSharedBlockCache": true
+  },
+  "blockCache": {
+    "capacityBytes": 4194304
+  },
+  "bloom": {
+    "itemCount": 1000000,
+    "falsePositiveRate": 0.01,
+    "maxMemoryBytes": 4194304
+  },
+  "compaction": {
+    "level0FileNumCompactionTrigger": 4,
+    "maxBytesForLevelBase": 4194304,
+    "maxBytesForLevelMultiplier": 10.0
+  },
+  "metrics": {
+    "enabled": true,
+    "flushIntervalMs": 5000,
+    "rotation": {
+      "maxBytes": 10485760
+    },
+    "sampling": {
+      "read": {
+        "get": 1,
+        "rangeScan": 10,
+        "scan": 10
+      },
+      "write": 1
+    },
+    "components": {
+      "cache": true,
+      "bloom": true,
+      "compaction": true,
+      "wal": true,
+      "fs": true
+    }
+  }
+}

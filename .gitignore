@@ -1,0 +1,30 @@
+# CMake build directories
+/build/
+/cmake-build-debug/**
+/cmake-build-release/**
+/tests/trash/**
+/tests/LSMEngineLibTests/trash/**
+/libs/LSMEngineLib/trash/**
+/libs/LSMEngineLib/examples/trash/**
+/code/.DS_Store
+/out/
+/data/**
+
+# CMake files
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+Makefile
+cmake_install.cmake
+.DS_Store
+
+# IDE-specific files (e.g., CLion)
+.idea/
+*.iml
+
+# Executables and object files
+*.exe
+*.dll
+*.so
+*.o
+*.obj
